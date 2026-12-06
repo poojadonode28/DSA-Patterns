@@ -55,3 +55,70 @@ Add → Check Window Size → Calculate Answer → Remove → Move Left
 - Maximum average of a subarray of size K.
 - Count distinct elements in a window of size K.
 - Problems involving a fixed-length substring or subarray.
+
+## Two Pointers Pattern
+
+## 1. Opposite Direction Two Pointers
+
+- Initialize `left = 0` and `right = n - 1`.
+- Iterate until `left < right`.
+- Move the pointers based on the required condition.
+
+### Generic Algorithm
+
+```java
+int left = 0;
+int right = nums.length - 1;
+
+while (left < right) {
+    if (condition) {
+        left++;
+    } else {
+        right--;
+    }
+}
+```
+
+**Time Complexity:** O(N)  
+**Space Complexity:** O(1)
+
+---
+
+## 2. Same Direction Two Pointers
+
+- Initialize both pointers at index `0`.
+- `i` represents the writer pointer.
+- `j` represents the reader pointer.
+- The condition is always written for accepting the elements, not rejecting them.
+- Increment `i` only when an element is accepted.
+- Increment `j` in every iteration.
+
+### Generic Algorithm
+
+```java
+int i = 0;
+int j = 0;
+
+while (j < nums.length) {
+    if (acceptanceCondition) {
+        // Copy or swap the accepted element
+        nums[i] = nums[j];
+        i++;
+    }
+    j++;
+}
+```
+
+**Time Complexity:** O(N)  
+**Space Complexity:** O(1)
+
+### Remember
+
+- Accepted element → Move both `i` and `j`.
+- Rejected element → Move only `j`.
+
+> The reader always moves, but the writer moves only
+> when an element is accepted.
+>
+> Always think about which elements you want to keep,
+> not which elements you want to remove.
