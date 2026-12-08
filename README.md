@@ -56,6 +56,100 @@ Add → Check Window Size → Calculate Answer → Remove → Move Left
 - Count distinct elements in a window of size K.
 - Problems involving a fixed-length substring or subarray.
 
+# Variable-Size Sliding Window Pattern
+
+## 1. Maximum / Longest Valid Window
+
+- Initialize `left = 0` and `max = 0`.
+- Expand the window by adding the incoming element.
+- Shrink the window while the condition is invalid.
+- Remove the outgoing element before incrementing `left`.
+- Update the maximum length outside the while loop.
+
+### Generic Algorithm
+
+```java
+int left = 0;
+int max = 0;
+
+for (int right = 0; right < nums.length; right++) {
+
+    // Add incoming element
+
+    while (invalidCondition) {
+
+        // Remove outgoing element
+        left++;
+    }
+
+    max = Math.max(max, right - left + 1);
+}
+
+return max;
+```
+
+**Time Complexity:** O(N)  
+**Space Complexity:** Depends on the data structure used.
+
+> Remember: Expand → Shrink until valid → Update maximum.
+
+---
+
+## 2. Minimum / Shortest Valid Window
+
+- Initialize `left = 0` and `min = Integer.MAX_VALUE`.
+- Expand the window by adding the incoming element.
+- Shrink the window while the condition is valid.
+- Update the minimum length inside the while loop.
+- Remove the outgoing element before incrementing `left`.
+
+### Generic Algorithm
+
+```java
+int left = 0;
+int min = Integer.MAX_VALUE;
+
+for (int right = 0; right < nums.length; right++) {
+
+    // Add incoming element
+
+    while (validCondition) {
+
+        min = Math.min(min, right - left + 1);
+
+        // Remove outgoing element
+        left++;
+    }
+}
+
+return min == Integer.MAX_VALUE ? 0 : min;
+```
+
+**Time Complexity:** O(N)  
+**Space Complexity:** Depends on the data structure used.
+
+> Remember: Expand → Update minimum while valid → Shrink.
+
+---
+
+## Key Differences
+
+| Operation | Maximum Window | Minimum Window |
+|-----------|----------------|----------------|
+| Initialization | `max = 0` | `min = Integer.MAX_VALUE` |
+| While Condition | Invalid condition | Valid condition |
+| Update Answer | Outside while loop | Inside while loop |
+| Shrink Window | To make it valid | To find a smaller valid window |
+
+## Golden Rules
+
+- Maximum window → Shrink when invalid.
+- Minimum window → Shrink when valid.
+- Window size → `right - left + 1`.
+- Always update the window state before moving the left pointer.
+- O(N) time assumes constant-time window updates and validity checks.
+- These templates apply when window validity allows monotonic pointer movement.
+
 ## Two Pointers Pattern
 
 ## 1. Opposite Direction Two Pointers
