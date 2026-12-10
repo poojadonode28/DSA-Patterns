@@ -216,3 +216,112 @@ while (j < nums.length) {
 >
 > Always think about which elements you want to keep,
 > not which elements you want to remove.
+
+# Prefix Sum Pattern
+
+Prefix Sum is used to calculate the sum of subarrays efficiently
+without repeatedly traversing the same elements.
+
+## 1. Generic Prefix Sum
+
+- Create a prefix array of size `n + 1`.
+- Initialize `pref[0] = 0`.
+- Calculate the cumulative sum of elements.
+- Use `pref[right + 1] - pref[left]` to calculate any range sum.
+
+### Generic Algorithm
+
+```java
+int n = nums.length;
+int[] pref = new int[n + 1];
+pref[0] = 0;
+
+for (int i = 1; i <= n; i++) {
+    pref[i] = pref[i - 1] + nums[i - 1];
+}
+
+// Calculate range sum (inclusive)
+int sum = pref[right + 1] - pref[left];
+```
+
+**Time Complexity:** O(N) preprocessing, O(1) per query  
+**Space Complexity:** O(N)
+
+---
+
+## 2. Prefix Sum + HashMap
+
+Used to count the number of subarrays whose sum equals K.
+
+- Initialize HashMap with `hm.put(0, 1)`.
+- Calculate the prefix sum array.
+- Find the required previous prefix sum using `pref[i] - k`.
+- If the required prefix sum exists, add its frequency to count.
+- Store the current prefix sum and its frequency.
+
+### Generic Algorithm
+
+```java
+int count = 0;
+int n = nums.length;
+
+HashMap<Integer, Integer> hm = new HashMap<>();
+hm.put(0, 1);
+
+int[] pref = new int[n + 1];
+
+// Build prefix sum
+for (int i = 1; i <= n; i++) {
+    pref[i] = pref[i - 1] + nums[i - 1];
+}
+
+for (int i = 1; i <= n; i++) {
+
+    // Find required previous prefix sum
+    int required = pref[i] - k;
+
+    // Count valid subarrays
+    if (hm.containsKey(required)) {
+        count += hm.get(required);
+    }
+
+    // Store current prefix sum frequency
+    hm.put(pref[i], hm.getOrDefault(pref[i], 0) + 1);
+}
+
+return count;
+```
+
+**Time Complexity:** O(N) average  
+**Space Complexity:** O(N)
+
+---
+
+## Important Formulas
+
+| Operation | Formula |
+|-----------|---------|
+| Build prefix sum | `pref[i] = pref[i-1] + nums[i-1]` |
+| Range sum | `pref[right+1] - pref[left]` |
+| Required prefix sum | `pref[i] - k` |
+| Count valid subarrays | `count += hm.get(required)` |
+
+## When to Use Prefix Sum?
+
+- Multiple range sum queries.
+- Count subarrays with a given sum.
+- Find pivot index.
+- Count subarrays with sum divisible by K.
+- Subarray sum problems involving negative numbers.
+
+## Golden Rules
+
+- Use `n + 1` to avoid special handling of index 0.
+- Initialize HashMap with `hm.put(0, 1)` to count subarrays starting at index 0.
+- Always search first, then insert the current prefix sum.
+- Add the frequency instead of using `count++`.
+- Prefix Sum works with both positive and negative numbers.
+
+> Current Prefix Sum - Previous Prefix Sum = Target
+>
+> Required Previous Prefix Sum = Current Prefix Sum - Target
